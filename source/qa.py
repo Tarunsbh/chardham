@@ -10,6 +10,7 @@ for f in pages:
                 if 'wa.me/919555009712' not in u: bad.append((f,'wrong number'))
             continue
         n+=1
+        if u.startswith('#'): continue
         if not os.path.isfile(os.path.normpath(os.path.join(base,u.split('?')[0]))): bad.append((f,'broken',u))
     T.setdefault(re.search(r'<title>(.*?)</title>',h).group(1),[]).append(f)
     D.setdefault(re.search(r'name="description" content="(.*?)"',h).group(1),[]).append(f)
