@@ -129,7 +129,7 @@ def lk(s):
     if s.startswith('stay-') and (s[5:] in C or s[5:] in PHOTO): return s[5:]
     return None
 def sec(inner,cls=""): return f"<section class='{cls}'><div class='wrap'>{inner}</div></section>"
-def links(items): return "<div class='grid'>"+"".join(f"<a class='card' href='{{p}}{s}/index.html'>{photo(lk(s),t) if lk(s) else ''}<div><h3>{e(t)}</h3><span class='meta'>{e(d)}</span></div></a>" for s,t,d in items)+"</div>"
+def links(items): return "<div class='grid'>"+"".join(f"<a class='card' href='{{p}}{s}/index.html'>{photo(lk(s),'') if lk(s) else ''}<div><h3>{e(t)}</h3><span class='meta'>{e(d)}</span></div></a>" for s,t,d in items)+"</div>"
 def sel(n,opts): return f"<label>{n}<select name='{n}'>"+"".join(f"<option>{o}</option>" for o in opts)+"</select></label>"
 def inp(n,t="text",extra=""): return f"<label>{n}<input type='{t}' name='{n}' {extra}></label>"
 YATRAS=["Complete Char Dham","Kedarnath Badrinath","Gangotri Yamunotri","Kedarnath","Badrinath","Gangotri","Yamunotri","Helicopter Yatra","Custom Yatra"]
@@ -402,6 +402,8 @@ page("","Char Dham Yatra 2027: Packages, Dates and Travel Guide","Plan Char Dham
 
 allph=sorted(set(C.values())|set(POOL)|{'Majestic_view_of_kedarnath.jpg'}|{f for v in list(GALLERY.values())+list(PG.values()) for f in v})
 page("photo-credits","Photo Credits","Authors and licences for the photographs on this site.",sec("<article><p>Photographs come from Wikimedia Commons. Open a photo's page for its author and licence. Photos may be cropped to fit. The Rishikesh riverside scene is an AI-generated illustration, and drawn mountain artwork is our own.</p><ul>"+"".join(f"<li><a href='https://commons.wikimedia.org/wiki/File:{quote(f)}' rel='noopener'>{e(f.replace('_',' '))}</a></li>" for f in allph)+"</ul></article>"))
+import seo
+print('indexed, noindex:',seo.run(PAGES,SITE,TODAY,OUT,DHAMS,PLACES,PK,G,CFG,STAYS))
 for s,h in PAGES.items():
     d=f"{OUT}/{s}" if s else OUT; os.makedirs(d,exist_ok=True); open(d+'/index.html','w').write(h)
 shutil.copy('style.css',OUT+'/assets/')
@@ -409,5 +411,4 @@ open(OUT+'/robots.txt','w').write(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sit
 for f in ('inter-latin-400-normal-BOOGhInR','inter-latin-600-normal-D273HNI0','playfair-display-latin-700-normal-CtHl6EpB','noto-sans-devanagari-devanagari-400-normal-5KtGBK2g','noto-sans-devanagari-devanagari-700-normal-WxPJyIFC'): shutil.copy(f'{REPO}/assets/{f}.woff2',f'{OUT}/assets/{f}.woff2')
 open(OUT+'/assets/favicon.svg','w').write("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='#0b2a20'/><path fill='#d99135' d='M10 50L26 22l8 12 6-9 14 25z'/><circle cx='46' cy='16' r='6' fill='#e8cd97'/></svg>"); shutil.copy('site.js',OUT+'/assets/')
 open(OUT+'/assets/config.js','w').write("// Contact details. Type your email between the quotes to switch on the email buttons.\nwindow.CONFIG="+json.dumps(CFG,indent=1)+";\n")
-open(OUT+'/sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+"".join(f"<url><loc>{SITE}/{s+'/' if s else ''}</loc><lastmod>{TODAY}</lastmod></url>" for s in PAGES)+'</urlset>')
 print(len(PAGES),"pages")
