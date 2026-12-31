@@ -66,3 +66,4 @@ a.card{flex-direction:row;align-items:stretch;min-height:84px}a.card>img{width:1
 input,select,textarea{font-size:16px;min-height:46px}#mt{min-height:0}
 summary{min-height:28px}footer a:not(.btn){padding:8px 0}
 }
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:12px;margin-bottom:8px}.chips button{flex:none;font:600 .92rem Inter,sans-serif;min-height:44px;padding:8px 16px;border-radius:99px;border:1.5px solid #174b3a55;background:#fff;color:#174b3a;cursor:pointer}.chips button[aria-pressed=true]{background:#174b3a;color:#fff}.pk{display:flex}.pk>.card{width:100%}.pk[hidden]{display:none}
