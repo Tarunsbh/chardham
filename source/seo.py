@@ -25,7 +25,7 @@ def run(PAGES,SITE,TODAY,OUT,DHAMS,PLACES,PK,G,CFG,STAYS):
         if s in ANS: return ANS[s]
         if s in pk:
             _,n,d,dest,mode,it=pk[s][:6]
-            return f"{n} is a typical {d.lower()} plan covering {dest if dest.startswith('All') is False else 'all four Dhams'}, travelling by {mode.lower()}. The price is quoted in writing for your dates and group."
+            return f"{n} typically takes {d.lower()}, covering {dest if dest.startswith('All') is False else 'all four Dhams'}, travelling by {mode.lower()}. The price is quoted in writing for your dates and group."
         if s in PLACES:
             n,one,about,reach,tip=PLACES[s]; return f"{n}: {one} {reach}"
         return ""

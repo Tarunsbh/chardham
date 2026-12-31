@@ -100,3 +100,11 @@ footer a{padding:9px 0}}
 .flogo img{width:100%;max-width:260px;height:auto;margin-bottom:14px}.blogo{width:100%;max-width:560px;height:auto;margin:0 auto}
 @media(max-width:700px){.brand img{width:54px;height:39px}.flogo{padding:0!important}}
 @media(min-width:1280px){@media(max-width:1439px){.brand span{display:none}}}
+
+.brand{flex-wrap:nowrap;min-width:0}.brand img{flex:none}
+.hero.compact{min-height:0}.hero.compact .wrap{padding:104px 0 28px}.hero.compact .btns{display:none}
+@media(max-width:700px){.eyebrow{font-size:.68rem!important;letter-spacing:.1em}.brand{font-size:1.1rem}.hero.compact{min-height:0}.hero.compact .wrap{padding:84px 0 20px}.hero.compact h1{font-size:1.8rem}}
+@media(max-width:359px){.brand span{font-size:.95rem}.brand img{width:44px;height:32px}}
+article a,.answer,.meta,td{overflow-wrap:anywhere}td{overflow-wrap:break-word}
+@media(max-width:700px){.rmap{padding:12px 8px}.rmap>div{overflow:visible}.rmap svg{min-width:0}.rmap text{font-size:25px}.rmap circle{r:10px}
+.hero{min-height:50svh}.home{min-height:92svh}.hero .wrap{padding-top:88px}.hero.compact{min-height:0}.answer{font-size:1rem}}
