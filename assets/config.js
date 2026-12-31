@@ -1,6 +1,6 @@
 // Contact details. Type your email between the quotes to switch on the email buttons.
 window.CONFIG={
- "brand": "KumbhYatra",
+ "brand": "Char Dham Yatra",
  "whatsapp": "919555009712",
  "phone": "+919555009712",
  "email": "",
