@@ -61,3 +61,19 @@ HI={ # slug: (title, description, [(heading, html)])
 "hi-registration":("चार धाम यात्रा पंजीकरण","आधिकारिक पंजीकरण कैसे करें।",[("ज़रूरी",f"<p>हर यात्री का पंजीकरण अनिवार्य है। केवल <a href='{REG}'>आधिकारिक पोर्टल</a> पर पंजीकरण करें। हमें भेजी गई पूछताछ सरकारी पंजीकरण नहीं है।</p>"),("दस्तावेज़",ul("पहचान पत्र","मोबाइल नंबर","आपातकालीन संपर्क"))]),
 "hi-taiyari":("चार धाम यात्रा की तैयारी","सामान, स्वास्थ्य और सुरक्षा।",[("साथ रखें",ul("गर्म कपड़े और रेनकोट","मज़बूत पहने हुए जूते","नियमित दवाइयाँ","नकद राशि")),("स्वास्थ्य","<p>यात्रा से पहले डॉक्टर से जाँच कराएँ। साँस फूलना या सीने में दर्द हो तो तुरंत रुकें और 108 पर फ़ोन करें।</p>")]),
 }
+
+g("route-and-distance","Char Dham Route Map and Distances","Stage-by-stage road and trek distances on the usual circuit.",[
+("Main stages",table(["Stage","Approx. distance","Note"],[["Delhi to Haridwar","220 km","Road or train"],["Haridwar to Barkot","210 km","Via Dehradun or Mussoorie side"],["Barkot to Janki Chatti","45 km","Road ends here"],["Janki Chatti to Yamunotri","6 km","Walk, pony or palki"],["Barkot to Uttarkashi","80 to 100 km","Depends on road used"],["Uttarkashi to Gangotri","100 km","Via Harsil"],["Uttarkashi to Guptkashi","200 to 220 km","Longest hill day"],["Guptkashi to Sonprayag","30 km","Private vehicles stop"],["Sonprayag to Gaurikund","5 km","Shared jeep"],["Gaurikund to Kedarnath","16 to 18 km","Trek"],["Guptkashi to Badrinath","190 km","Via Chamoli or Chopta"],["Badrinath to Rishikesh","290 km","Often split at Rudraprayag"]])),
+("Read this first","<p>Distances are rounded planning figures. Diversions, slides and one-way timings change travel time a great deal.</p>")])
+g("char-dham-car-rental","Car and Tempo Traveller for Char Dham","Which vehicle suits your group on the hill circuit.",[
+("Vehicle choice",table(["Vehicle","Comfortable for","Notes"],[["Sedan","Up to 3","Limited luggage"],["SUV (Ertiga, Innova class)","4 to 6","Good for hill roads"],["Tempo Traveller","8 to 14","Families and groups"],["Coach","18 and above","Group departures"]])),
+("Ask for in writing",ul("Vehicle model and year","Driver allowance, fuel, tolls and parking","Daily driving hours","What happens if a road closes")),
+("Rules","<p>Commercial vehicles on the yatra need the required Uttarakhand permits such as the green card and trip card. Night driving on hill routes is restricted.</p>")])
+g("winter-char-dham-yatra","Winter Char Dham Yatra","Darshan at the winter seats when the high shrines are closed.",[
+("Where to go",table(["Dham","Winter seat","Base"],[["Yamunotri","Kharsali","Barkot"],["Gangotri","Mukhba","Harsil or Uttarkashi"],["Kedarnath","Omkareshwar, Ukhimath","Guptkashi"],["Badrinath","Joshimath and Pandukeshwar","Joshimath"]])),
+("Plan for winter",ul("Snow can close roads","Carry heavy woollens","Travel by day","Keep a spare day"))])
+g("char-dham-puja-booking","Char Dham Puja Booking Guide","How temple pujas are booked and what to watch for.",[
+("Kedarnath and Badrinath","<p>Book special pujas only through the temple committee at <a href='https://badrinath-kedarnath.gov.in/'>badrinath-kedarnath.gov.in</a>.</p>"),
+("Gangotri and Yamunotri","<p>Priests of the temple assist on arrival. Agree the dakshina before the rite.</p>"),
+("Caution",ul("Do not pay personal accounts for VIP puja","A booking with us is not a temple puja booking"))])
+g("sapt-badri","Sapt Badri","The seven Vishnu shrines of the Badri circuit.",[("The seven",ul("Badrinath","Yogadhyan Badri","Bhavishya Badri","Vridha Badri","Adi Badri","Ardha Badri","Dhyan Badri")),("Note","<p>Lists differ slightly between traditions. Several are reached from the Joshimath road.</p>")])
