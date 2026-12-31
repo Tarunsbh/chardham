@@ -96,3 +96,7 @@ table.rt,table.rt tbody,table.rt tr,table.rt td{display:block;width:100%}table.r
 footer a{padding:9px 0}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}body.js .rv{opacity:1;translate:0}}
 .answerbox{padding:8px 0 0}.answerbox+section{padding-top:36px}.home~.answerbox{padding:40px 0 0}.answerbox .answer{max-width:860px}.upd{font-size:.82rem;color:var(--stone);padding-top:8px;padding-bottom:28px}
+.brand{display:flex;align-items:center;gap:8px}.brand img{width:68px;height:48px;object-fit:contain}
+.flogo img{width:100%;max-width:260px;height:auto;margin-bottom:14px}.blogo{width:100%;max-width:560px;height:auto;margin:0 auto}
+@media(max-width:700px){.brand img{width:54px;height:39px}.flogo{padding:0!important}}
+@media(min-width:1280px){@media(max-width:1439px){.brand span{display:none}}}

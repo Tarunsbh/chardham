@@ -44,7 +44,7 @@ def run(PAGES,SITE,TODAY,OUT,DHAMS,PLACES,PK,G,CFG,STAYS):
         if len(t)>60 and t.endswith(b): t=t[:-len(b)]
         if len(t)>60: t=t.replace(" Guide: Darshan, Route and Trip Tips"," Guide").replace(": Packages, Dates and Travel Guide",": Packages and Guide")
         return t
-    org={"@type":"TravelAgency","@id":SITE+"/#org","name":CFG['brand'],"url":SITE+"/","telephone":CFG['phone'],"logo":SITE+"/assets/favicon.svg","areaServed":"IN"}
+    org={"@type":"TravelAgency","@id":SITE+"/#org","name":CFG['brand'],"url":SITE+"/","telephone":CFG['phone'],"logo":SITE+"/assets/icon-512.png","areaServed":"IN"}
     def parent(s):
         if s in pk: return ("yatra-packages","Yatra Packages")
         if s in PLACES: return ("destinations","Destinations")
