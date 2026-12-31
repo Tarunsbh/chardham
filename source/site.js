@@ -15,3 +15,4 @@ document.querySelectorAll('form.planner').forEach(function(f){
   var body=lines.join('\n');
   if(e.submitter&&e.submitter.value==='mail'){location.href=mail('Yatra enquiry: '+f.elements['Yatra'].value,body);st.textContent='Your email app should open with the message filled in. It is not sent until you press Send there.'}
   else{window.open(wa(body),'_blank')||(location.href=wa(body));st.textContent='WhatsApp is opening. Press Send there to deliver your enquiry.'}})})})();
+(function(){var h=document.querySelector('header');function f(){h.classList.toggle('solid',scrollY>24)}addEventListener('scroll',f,{passive:true});f()})();
