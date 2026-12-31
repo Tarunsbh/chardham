@@ -1,5 +1,5 @@
 def ul(*a): return "<ul>"+"".join(f"<li>{x}</li>" for x in a)+"</ul>"
-def table(head,rows): return "<div class='tw'><table><tr>"+"".join(f"<th>{h}</th>" for h in head)+"</tr>"+"".join("<tr>"+"".join(f"<td>{c}</td>" for c in r)+"</tr>" for r in rows)+"</table></div>"
+def table(head,rows): return "<div class='tw'><table class='rt'><tr>"+"".join(f"<th>{h}</th>" for h in head)+"</tr>"+"".join("<tr>"+"".join(f"<td data-l='{h}'>{c}</td>" for h,c in zip(head,r))+"</tr>" for r in rows)+"</table></div>"
 REG="https://registrationandtouristcare.uk.gov.in/"
 HELI="https://heliyatra.irctc.co.in/"
 G = {}
