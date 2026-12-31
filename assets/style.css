@@ -108,3 +108,7 @@ footer a{padding:9px 0}}
 article a,.answer,.meta,td{overflow-wrap:anywhere}td{overflow-wrap:break-word}
 @media(max-width:700px){.rmap{padding:12px 8px}.rmap>div{overflow:visible}.rmap svg{min-width:0}.rmap text{font-size:25px}.rmap circle{r:10px}
 .hero{min-height:50svh}.home{min-height:92svh}.hero .wrap{padding-top:88px}.hero.compact{min-height:0}.answer{font-size:1rem}}
+.hero:after{background:linear-gradient(90deg,#0a1630a8,#0a163026 60%,#0a163000),linear-gradient(#0a163066,#0a163000 26%,#0a163000 45%,#0a1630e6)}
+.hero p,.hero .eyebrow{text-shadow:0 1px 12px #000a}
+.tile:after{background:linear-gradient(#0a163000 55%,#0a1630e6)}
+.hero .bg,.tile img,.card img{filter:saturate(1.12) contrast(1.04)}

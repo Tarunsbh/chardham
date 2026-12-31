@@ -61,7 +61,23 @@ def gallery(title,files,alt): return sec(f"<h2>{title}</h2><div class='gallery'>
 C.update({"harsil":"Harsil_village.jpg","uttarkashi":"Uttarkashi_city_WTK20150914-DSC_0003.jpg","auli":"Nanda_Devi_in_Auli.jpg","rudraprayag":"Rudraprayag_-_Confluence_of_Alaknanda_and_Mandakini.JPG","gaumukh":"Gaumukh_Gangotri_glacier.jpg","panch-prayag":"Devprayag_-_Confluence_of_Bhagirathi_and_Alaknanda.JPG",
 "rishikesh":"Lakshman_Jhula_Hanging_Bridge,_Rishikesh,_India.jpg","trek":"Lincholi_area_Uttarakhand.jpg","helipad":"A_helicopter_waits_on_a_helipad._(df713597-1f16-4611-9027-2d293b020045).jpg","himalaya":"Mt.Kedarnath.jpg"})
 POOL=["Kedarnath_Temple_with_Snow_Covered_Mountains_in_Background.jpg","Badrinath_Temple,_Uttarakhand_(Photo-_Vishwanath_Negi).jpg","Gangotri_temple.jpg","Yamunotri_temple_and_ashram.jpg","Har_Ki_Pauri_l_Haridwar.jpg","Devprayag_Confluence.jpg","Lakshman_Jhula_Hanging_Bridge,_Rishikesh,_India.jpg","Harsil_village.jpg","Nanda_Devi_in_Auli.jpg","Tungnath_temple.jpg","Lincholi_area_Uttarakhand.jpg","Side_view_of_Kedarnath_Temple.jpg","Badrinath_Temple_Aesthetic_View.jpg","Mana_village(gram).jpg","Rudraprayag_-_Confluence_of_Alaknanda_and_Mandakini.JPG","Gaumukh_Gangotri_glacier.jpg","Majestic_and_Serene_Kedarnath_temple.jpg","Badrinath_temple.jpg","Uttarkashi_city_WTK20150914-DSC_0003.jpg","Mt.Kedarnath.jpg"]
-def commons(f,w): return "https://commons.wikimedia.org/wiki/Special:FilePath/"+quote(f,safe="")+f"?width={w}"
+SWAP={"Kedarnath_Temple_with_Snow_Covered_Mountains_in_Background.jpg":"Kedarnath_temple_in_uttarakhand.jpg",
+"Kedarnath_temple_in_uttarakhand.jpg":"Kedarnath_Temple_in_Rainy_season.jpg","Kedarnath_Temple_in_Rainy_season.jpg":"Kedarnath_temple_october_2022.jpg",
+"Kedarnath_temple_view.jpg":"Kedarnath_temple_in_uttarakhand.jpg",
+"Badrinath_Temple,_Uttarakhand_(Photo-_Vishwanath_Negi).jpg":"Badrinath_temple_-_Uttarakhand.jpg","Badrinath_temple.jpg":"Badrinath_Main_Entrance.jpg",
+"Gangotri_temple.jpg":"Gangotri_temple_in_Uttarakhand..jpg","Gangotri_temple_in_Uttarakhand..jpg":"Gangotri_temple_front_view_WTK20150915-IMG_0518.jpg",
+"Yamunotri_temple_and_ashram.jpg":"Yamunotri_shrine.jpg","Yamunotri.jpg":"Yamunotri_temple_under_the_glacier.jpg",
+"Har_Ki_Pauri_l_Haridwar.jpg":"Aarti_at_Har_ki_Pauri_on_Explore.jpg",
+"Devprayag_Confluence.jpg":"A_confluence_of_Alaknanda_and_Bhagirathi_rivers,_Devprayag,_Uttarakhand.jpg",
+"Lakshman_Jhula_Hanging_Bridge,_Rishikesh,_India.jpg":"Ganga_ghats,_Laxman_jhula,_Rishikesh_2.jpg",
+"Nanda_Devi_in_Auli.jpg":"Nanda_Devi_in_bright_sunlight.jpg",
+"Harsil_village.jpg":"Harsil_Valley,_Uttarkashi,_Uttarakhand.jpg",
+"Mt.Kedarnath.jpg":"Garhwal_Himalaya_views_from_Rudrpryag_to_Ukhimath_during_a_road_journey_in_winter_14.jpg",
+"Lincholi_area_Uttarakhand.jpg":"Garhwal_Himalaya_views_from_Rudrpryag_to_Ukhimath_during_a_road_journey_in_winter_04.jpg",
+"Mana_village(gram).jpg":"Mana_Village,_Badrinath.jpg",
+"Valley_of_flowers_National_Park_04.JPG":"Valley_of_flowers_national_park,_Uttarakhand,_India.jpg",
+"Hemkunt_Sahib_06.JPG":"Drone_shot_of_Hemkund_sahib.jpg"}
+def commons(f,w): f=SWAP.get(f,f); return "https://commons.wikimedia.org/wiki/Special:FilePath/"+quote(f,safe="")+f"?width={w}"
 def fallback(k): return (k if k in('yamunotri','gangotri','kedarnath','badrinath','home') else 'hills')+'.svg'
 def psrc(k,p,w=960): return commons(C[k],w) if k in C else p+'assets/'+img(k)
 def photo(k,alt,p='{p}',w=960,url=None):
