@@ -17,3 +17,4 @@ document.querySelectorAll('form.planner').forEach(function(f){
   else{window.open(wa(body),'_blank')||(location.href=wa(body));st.textContent='WhatsApp is opening. Press Send there to deliver your enquiry.'}})})})();
 (function(){var h=document.querySelector('header');function f(){h.classList.toggle('solid',scrollY>24)}addEventListener('scroll',f,{passive:true});f()})();
 document.querySelectorAll('.chips button').forEach(function(b){b.addEventListener('click',function(){var f=b.dataset.f;document.querySelectorAll('.chips button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});document.querySelectorAll('.pk').forEach(function(c){c.hidden=!!f&&c.dataset.c.split(' ').indexOf(f)<0})})});
+(function(){var h=location.hash.slice(1),b=h&&document.querySelector('.chips [data-f="'+h+'"]');if(b)b.click()})();

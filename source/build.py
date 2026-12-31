@@ -1,3 +1,4 @@
+import re
 import os,json,html,shutil,re,sys,random
 from urllib.parse import quote
 sys.path.insert(0,'content')
@@ -150,13 +151,40 @@ EXC="Train or air tickets unless stated, helicopter tickets, pony, palki and por
 def pfaq(n,d): return [(f"What is the price of {n}?","It depends on dates, group size and stay type. We send a written quotation; the enquiry is free."),("How long does it take?",f"Typically {d.lower()}. Weather and road closures can add days."),("Is this a confirmed booking?","No. It becomes one only after suppliers confirm in writing and you approve."),("Can the plan be changed?","Yes, we adjust it around your dates, age and pace.")]
 STAY={"luxury-char-dham-package":"Premium where available","budget-char-dham-package":"Budget, dharamshala"}
 def hk(s): return next((k for k in DHAMS if s.startswith(k)),'hills')
+# ---- starting-city packages ----
+def rename(slug,name):
+    i=[x[0] for x in PK].index(slug); PK[i]=(slug,name)+PK[i][2:]
+for sl,nm in [("char-dham-yatra-package","Haridwar to Char Dham Yatra"),("kedarnath-badrinath-package","Haridwar to Kedarnath Badrinath Yatra"),("yamunotri-gangotri-package","Haridwar to Yamunotri Gangotri Yatra"),("kedarnath-yatra-package","Haridwar to Kedarnath Yatra"),("badrinath-yatra-package","Haridwar to Badrinath Yatra"),("gangotri-yatra-package","Haridwar to Gangotri Yatra"),("yamunotri-yatra-package","Haridwar to Yamunotri Yatra"),
+ ("char-dham-from-delhi-package","Delhi to Char Dham Yatra"),("do-dham-from-delhi-package","Delhi to Kedarnath Badrinath Yatra"),("kedarnath-from-delhi-package","Delhi to Kedarnath Yatra"),("badrinath-from-delhi-package","Delhi to Badrinath Yatra")]: rename(sl,nm)
+def base(slug): return next(x for x in PK if x[0]==slug)
+ROUTES={"char-dham":"char-dham-yatra-package","kedarnath-badrinath":"kedarnath-badrinath-package","yamunotri-gangotri":"yamunotri-gangotri-package","kedarnath":"kedarnath-yatra-package","badrinath":"badrinath-yatra-package","gangotri":"gangotri-yatra-package","yamunotri":"yamunotri-yatra-package"}
+LABEL={"char-dham":"Char Dham","kedarnath-badrinath":"Kedarnath Badrinath","yamunotri-gangotri":"Yamunotri Gangotri","kedarnath":"Kedarnath","badrinath":"Badrinath","gangotri":"Gangotri","yamunotri":"Yamunotri"}
+def longer(d,n): return re.sub(r"\d+",lambda m:str(int(m.group())+n),d)
+def origin(city,key,first,last,extra,keys,who):
+    for k in keys:
+        sl=f"{key}-to-{k}-package"
+        if k in("gangotri","yamunotri") and key=="delhi": sl=f"delhi-to-{k}-package"
+        if any(x[0]==sl or x[1]==f"{city} to {LABEL[k]} Yatra" for x in PK): continue
+        b=base(ROUTES[k]); it=list(b[5])
+        it[0]=it[0].replace("Haridwar",first["from"])
+        it[-1]=it[-1].replace("To Haridwar","To "+first["from"])
+        it=first["pre"]+it+last
+        add(sl,f"{city} to {LABEL[k]} Yatra",longer(b[2],extra),b[3],first["mode"]+b[4],it,who,b[7],b[8])
+ALL=list(ROUTES)
+origin("Delhi","delhi",{"from":"Haridwar","pre":["Delhi to Haridwar"],"mode":"Road or train to Haridwar, then "},["Haridwar to Delhi"],2,ALL,"Pilgrims starting from Delhi NCR, including Noida, Gurugram, Ghaziabad and Faridabad.")
+origin("Rishikesh","rishikesh",{"from":"Rishikesh","pre":[],"mode":""},[],0,ALL,"Pilgrims who reach Rishikesh on their own.")
+origin("Dehradun","dehradun",{"from":"Dehradun","pre":[],"mode":""},[],0,ALL,"Pilgrims landing at Jolly Grant airport or arriving in Dehradun.")
+for city,hint in [("Mumbai","Fly"),("Pune","Fly"),("Ahmedabad","Fly or take a train"),("Bengaluru","Fly"),("Hyderabad","Fly"),("Chennai","Fly"),("Kolkata","Fly or take a train"),("Jaipur","Take a train or drive"),("Chandigarh","Drive"),("Lucknow","Take a train or fly"),("Indore","Fly or take a train")]:
+    origin(city,city.lower(),{"from":"Haridwar","pre":[f"{city} to Haridwar ({hint.lower()}, via Delhi or Dehradun where needed)"],"mode":"Flight or train, then "},[f"Haridwar to {city}"],2,["char-dham","kedarnath-badrinath"],f"Pilgrims from {city}. {hint} to reach Uttarakhand; tickets are extra unless written in the quotation.")
+CITIES=["Delhi","Haridwar","Rishikesh","Dehradun"]
 def cats(x):
     c=[]
     if x[3] in('All four Dhams','All four or chosen Dhams'): c.append('four')
     if x[7]=='Do Dham' or 'do-dham' in x[0]: c.append('do')
     if x[7]=='Ek Dham': c.append('ek')
     if 'helicopter' in x[0]: c.append('heli')
-    if 'delhi' in x[0]: c.append('delhi')
+    city=x[1].split(' to ')[0] if ' to ' in x[1] else ''
+    if city: c.append(city.lower() if city in CITIES else 'cities')
     return ' '.join(c) or 'more'
 def pkey(s):
     k=hk(s)
@@ -170,7 +198,7 @@ for s,n,d,dest,mode,it,who,ya,de in PK:
     heli="<div class='note'>We do not sell helicopter tickets or promise seats. Shuttle tickets come only from IRCTC HeliYatra; charters only from approved operators.</div>" if 'helicopter' in s else ""
     days=table(["Day or stage","Plan"],[[f"{i}",t] for i,t in enumerate(it,1)])
     page(s,n+" Package",f"{n}: {d.lower()} (typical), {dest.lower()}. Itinerary outline and enquiry.",sec(f"<article>{heli}<p><b>Suited to:</b> {who}</p>{table(['',''],[['Duration',d+' (typical)'],['Destinations',dest],['Travel mode',mode],['Stay',STAY.get(s,'Chosen with you')],['Price','On request']])}<h2>Outline plan</h2>{days}<p class='meta'>An outline for planning. Your written quote confirms the route, stays, inclusions, exclusions and cancellation terms.</p><h2>Accommodation and transport</h2><p>Stay type and vehicle are chosen with you and named in the quotation. Rooms near the shrines are simple and limited.</p><h2>Usually included, once confirmed in writing</h2><p>{INC}</p><h2>Not included</h2><p>{EXC}</p><h2>Before you travel</h2>{ul("Register on the official portal","See a doctor if you have any heart, lung, BP or sugar condition","Keep a buffer day","Read our <a href='../cancellation-policy/index.html'>cancellation policy</a>")}<h2>Ask us to confirm</h2>{ul('Hotel category and room sharing','Meals','Vehicle type and parking','Pony, palki and local jeep costs','Road closure and refund terms')}</article>")+sec("<h2>Enquire about this trip</h2>"+planner(True,ya,de),'alt'),h1=n,msg=msg,hero=pkey(s),faq=pfaq(n,d))
-page("yatra-packages","Char Dham Yatra Packages",f"{len(PK)} Char Dham, Do Dham, Ek Dham, helicopter and Himalayan trip plans. Prices quoted in writing.",sec("<div class='chips' role='group' aria-label='Filter packages'>"+"".join(f"<button type='button' data-f='{k}' aria-pressed='{str(not k).lower()}'>{v}</button>" for k,v in [("","All"),("four","Char Dham"),("do","Do Dham"),("ek","Ek Dham"),("heli","Helicopter"),("delhi","From Delhi"),("more","More trips")])+"</div><div class='grid'>"+"".join(f"<div class='pk' data-c='{cats(x)}'>{pcard(x)}</div>" for x in PK)+"</div>"))
+page("yatra-packages","Char Dham Yatra Packages",f"{len(PK)} Char Dham, Do Dham, Ek Dham, helicopter and Himalayan trip plans. Prices quoted in writing.",sec("<div class='chips' role='group' aria-label='Filter packages'>"+"".join(f"<button type='button' data-f='{k}' aria-pressed='{str(not k).lower()}'>{v}</button>" for k,v in [("","All"),("four","Char Dham"),("do","Do Dham"),("ek","Ek Dham"),("heli","Helicopter"),("delhi","From Delhi"),("haridwar","From Haridwar"),("rishikesh","From Rishikesh"),("dehradun","From Dehradun"),("cities","Other cities"),("more","More trips")])+"</div><div class='grid'>"+"".join(f"<div class='pk' data-c='{cats(x)}'>{pcard(x)}</div>" for x in PK)+"</div>"))
 page("do-dham-yatra","Do Dham Yatra","Choose Kedarnath with Badrinath, or Yamunotri with Gangotri.",sec("<article><p>Do Dham covers two shrines in about a week. Pick by deity, fitness and days available.</p>"+table(['','Kedarnath + Badrinath','Yamunotri + Gangotri'],[['Walking','16 to 18 km each way, or helicopter','About 6 km each way'],['Days','6 to 7','6 to 7']])+"</article><div class='grid'>"+"".join(pcard(x) for x in PK if x[7]=='Do Dham')+"</div>"))
 page("ek-dham-yatra","Ek Dham Yatra","A single-shrine pilgrimage in three to five days.",sec("<div class='grid'>"+"".join(pcard(x) for x in PK if x[7]=='Ek Dham')+"</div>"))
 HM="Namaste! I would like information about Kedarnath helicopter travel and authorised booking options."
@@ -252,7 +280,7 @@ page("information-centre","Char Dham Information Centre","Every guide in one pla
  +grp("Booking and policies","how-booking-works cancellation-policy refund-policy payment-policy disclaimer grievance-redressal supplier-disclosure"))
 why=links([("plan-your-yatra","Personalised planning","Around your dates, budget and pace"),("travel-guide","Travel assistance","Routes, road and weather guidance"),("char-dham-yatra-route","Planned itineraries","With buffer time"),("char-dham-yatra-cost","Transparent information","Written inclusions before payment"),("hotels-stays","Accommodation guidance","Halt by halt"),("contact-us","Enquiry support","WhatsApp or call"),("char-dham-yatra-for-senior-citizens","Family and senior care","Gentler plans")])
 tl="<div class='tl'>"+"".join(f"<div><h3>{i}. <a href='{{p}}{k}-yatra/index.html'>{DHAMS[k]['name']}</a></h3><p>{DHAMS[k]['sig']}</p><p class='meta'>{r}</p></div>" for i,(k,r) in enumerate([("yamunotri","Via Barkot and Janki Chatti, 6 km walk. Suggested stay: 2 nights at Barkot."),("gangotri","Via Uttarkashi by road. Suggested stay: 2 nights at Uttarkashi or Harsil."),("kedarnath","Via Guptkashi and Gaurikund; trek or helicopter. Suggested stay: 2 to 3 nights."),("badrinath","Via Joshimath by road. Suggested stay: 1 to 2 nights.")],1))+"</div>"
-home=(sec("<h2>Explore the Four Sacred Dhams</h2>"+dcards.replace("class='grid'","class='grid swipe'"))+sec("<h2>Discover Yatra Packages</h2><p class='hint'>Swipe to see more →</p><div class='grid swipe'>"+"".join(map(pcard,PK))+"</div><p><a class='btn' href='{p}yatra-packages/index.html'>All packages</a></p>",'alt')+sec("<h2>Why travel with us</h2>"+why)+sec("<h2>How the Char Dham Yatra works</h2>"+tl,'alt')+sec("<h2>Plan your yatra</h2>"+planner(),'dark')
+home=(sec("<h2>Explore the Four Sacred Dhams</h2>"+dcards.replace("class='grid'","class='grid swipe'"))+sec("<h2>Discover Yatra Packages</h2><p class='hint'>Swipe to see more →</p><div class='grid swipe'>"+"".join(map(pcard,[x for x in PK if x[1] in ("Delhi to Char Dham Yatra","Haridwar to Char Dham Yatra","Delhi to Kedarnath Badrinath Yatra","Haridwar to Kedarnath Badrinath Yatra","Delhi to Kedarnath Yatra","Haridwar to Badrinath Yatra","Senior Citizen Yatra","Char Dham by Helicopter")]))+"</div><p><a class='btn' href='{p}yatra-packages/index.html'>All packages</a></p>",'alt')+sec("<h2>Why travel with us</h2>"+why)+sec("<h2>How the Char Dham Yatra works</h2>"+tl,'alt')+sec("<h2>Plan your yatra</h2>"+planner(),'dark')
  +sec("<h2>Temple calendar 2027</h2>"+caltable+"<p><a href='{p}char-dham-opening-dates/index.html'>Festivals, darshan and aarti</a></p>")+sec(f"<h2>Registration</h2><p>Every pilgrim registers on the official portal and carries the QR letter. Our enquiry does not replace it.</p><br><div class='btns'><a class='btn' href='{REG}' rel='noopener'>Official portal</a><a class='btn ghost' href='{{p}}char-dham-yatra-registration/index.html'>Read the guide</a></div>",'alt')
  +sec("<h2>Helicopter Yatra</h2><p>Shuttle to Kedarnath from Guptkashi, Phata and Sersi, booked only on IRCTC HeliYatra.</p><br><div class='btns'><a class='btn' href='{p}helicopter-yatra/index.html'>Helicopter guide</a>"+wa(HM)+"</div>",'dark')
  +sec("<h2>Popular destinations</h2>"+links([(s,PLACES[s][0],PLACES[s][1]) for s in "rishikesh haridwar devprayag rudraprayag guptkashi sonprayag gaurikund uttarkashi barkot harsil joshimath mana-village chopta auli triyuginarayan".split()]))
